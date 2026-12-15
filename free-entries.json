@@ -7,11 +7,11 @@
       "streak": "2 one-time entries at 14-day streak milestone",
       "trusted": "1 entry per round for Trusted Users (30-day streak), backed from Reserve"
     },
-    "updated": "2026-12-14T11:51:33.112Z",
-    "history_from": "2026-09-15T11:51:31.000Z",
+    "updated": "2026-12-15T09:16:13.108Z",
+    "history_from": "2026-09-16T09:16:11.000Z",
     "cutoff_source": "last completed weekly draw (обрезано по 90 дням)",
     "resets": "после состоявшегося weekly-розыгрыша (обычно Пн 20:00 UTC)",
-    "missed_weekly_draws": 14
+    "missed_weekly_draws": 15
   },
   "entries": {}
 }
