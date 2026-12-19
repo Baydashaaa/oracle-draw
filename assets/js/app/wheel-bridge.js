@@ -9,7 +9,9 @@
 // (свой канвас), TIER_ICONS, ENTRY_DEADLINE_MS и весь блок цветов участников
 // (getParticipantColor, getNeonColors, две палитры) - цвета секторов живут
 // в WheelTheme.js. Ни на одно из этих имён не ссылался ни один файл репо.
-const ADMIN_WALLET = 'terra15jt5a9ycsey4hd6nlqgqxccl9aprkmg2mxmfc6';
+// Панель только показывает статистику. Прежний terra15jt5... выведен:
+// его мнемоника была на потерянной флешке.
+const ADMIN_WALLET = 'terra1chwts59srj665gpz2xzd3qd7ppx8xht4k7g8wx'; // council-2
 
 let adminUnlocked = false;
 

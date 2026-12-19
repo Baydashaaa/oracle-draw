@@ -93,3 +93,16 @@ jobs:
           done
           echo "::error::РЕЕСТР НЕ СОХРАНЁН. TCO уже куплен и роздан по дереву, но rewards-ledger.json не попал в репозиторий. НЕ ЗАПУСКАЙТЕ следующую эпоху, пока файл не будет закоммичен вручную - иначе те же начисления раздадутся повторно."
           exit 1
+      - name: Alert on failure
+        # Сбой прогона раньше было видно только в интерфейсе GitHub. Для
+        # денежных задач (выплаты, эпохи TCO) этого мало: сообщение о том,
+        # что реестр не сохранён, должно дойти до человека сразу.
+        if: failure()
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] || { echo 'no Telegram secrets, skip'; exit 0; }
+          curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            -d chat_id="${TG_CHAT}" \
+            --data-urlencode text="Oracle Draw: ${{ github.workflow }} failed - ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
